@@ -323,6 +323,70 @@ html,body{max-width:100%!important;overflow-x:hidden!important}
   #resetAllCalcs{padding:5px 8px!important;font-size:11px!important}
 }
 </style>
+
+<style id="clipboard-chip-layout-fix-v1">
+/* Android 앱이 클립보드에서 추출해 삽입하는 숫자 칩이 계산기 폭을 늘리지 않도록 고정 */
+.clipboard-number-row{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-x:contain!important;
+  scrollbar-width:none!important;
+  padding:4px 0 7px!important;
+  margin:0 0 8px!important;
+}
+.clipboard-number-row::-webkit-scrollbar{display:none!important}
+.clipboard-number-btn{
+  box-sizing:border-box!important;
+  flex:0 0 calc((100% - 18px)/4)!important;
+  width:calc((100% - 18px)/4)!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:4px 6px!important;
+  border-radius:14px!important;
+  font-size:15px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+/* 클립보드 숫자가 많아도 아래 계산기 본체는 항상 화면 폭 안에 유지 */
+.calc,.calc>*{min-width:0!important}
+.calc .keys{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+.calc .keys button{min-width:0!important;width:100%!important}
+.calc .transfer-results{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+.calc .transfer-results button{
+  min-width:0!important;
+  width:100%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+@media(max-width:420px){
+  .clipboard-number-btn{
+    flex-basis:calc((100% - 12px)/3)!important;
+    width:calc((100% - 12px)/3)!important;
+    font-size:14px!important;
+  }
+}
+</style>
 </head><body><main><h2>계산기2개+</h2><div class="tabs"><button class="tab on" data-p="multi">🧮 멀티</button><button class="tab" data-p="saving">💰 예·적금</button><button class="tab" data-p="fx">💱 환율</button><button class="tab" data-p="loan">🏦 대출</button><button class="tab" data-p="coffee">☕ 커피</button><button class="tab" data-p="lunar">🌙 음력</button></div>
 <section id="multi" class="pane on"><div class="card"><b>계산기 개수</b><div class="row" id="counts"><button data-n="1">1개</button><button class="on" data-n="2">2개</button><button data-n="3">3개</button><button data-n="4">4개</button></div><button type="button" id="resetAllCalcs" aria-label="모든 계산 내용 초기화">↻ 리셋</button></div><div id="grid" class="grid" style="margin-top:10px"></div></section>
 <section id="saving" class="pane"><h2>예·적금 계산</h2><p class="note">금액·금리·기간만 넣으면 만기 예상액을 계산합니다.</p><div class="card"><div class="row"><button id="dep" class="on">예금</button><button id="ins">적금</button></div><label><span id="amtLabel">예치할 금액</span><small>한 번에 맡길 원금</small><input id="sAmt" inputmode="numeric" placeholder="예: 10,000,000원"></label><div class="two"><label>연 이율 (%)<small>예: 3.5%</small><input id="sRate" inputmode="decimal" placeholder="3.5"></label><label>기간 (개월)<small>예: 12개월</small><input id="sMon" inputmode="numeric" placeholder="12"></label></div><label><input id="taxFree" type="checkbox" style="width:auto;min-height:auto"> 비과세</label><button id="sGo" class="primary">계산하기</button><div id="sOut" class="result">값을 입력하세요.</div><div id="sSend" class="send"></div><div class="note">일반과세는 이자소득세 15.4%를 단순 적용합니다.</div></div></section>
