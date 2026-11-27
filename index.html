@@ -264,8 +264,67 @@ h2{font-size:20px!important;margin:4px 0 4px!important}.note{color:var(--muted)!
 .lunar-kind{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 12px}
 .lunar-kind button{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:800;color:#737a84}
 .lunar-kind button.on{background:#eef2ff;border-color:#315eea;color:#315eea}
-</style><style></style></head><body><main><h2>계산기2개+</h2><div class="tabs"><button class="tab on" data-p="multi">🧮 멀티</button><button class="tab" data-p="saving">💰 예·적금</button><button class="tab" data-p="fx">💱 환율</button><button class="tab" data-p="loan">🏦 대출</button><button class="tab" data-p="coffee">☕ 커피</button><button class="tab" data-p="lunar">🌙 음력</button></div>
-<section id="multi" class="pane on"><div class="card"><b>계산기 개수</b><div class="row" id="counts"><button data-n="1">1개</button><button class="on" data-n="2">2개</button><button data-n="3">3개</button><button data-n="4">4개</button></div></div><div id="grid" class="grid" style="margin-top:10px"></div></section>
+</style><style></style>
+<style id="calc-responsive-fix-v1">
+/* 긴 계산식/숫자가 레이아웃 폭을 밀어내지 않도록 계산기 폭을 고정 */
+html,body{max-width:100%!important;overflow-x:hidden!important}
+#multi,#grid,.grid,.calc,.screen,.expr,.display,.transfer-results,.keys,.engInline{min-width:0!important;max-width:100%!important}
+#grid,.grid,.calc,.screen,.keys,.transfer-results{width:100%!important}
+.calc{overflow:hidden!important}
+.screen{overflow:hidden!important}
+.expr,.display{
+  display:block!important;
+  width:100%!important;
+  white-space:nowrap!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.expr::-webkit-scrollbar,.display::-webkit-scrollbar{display:none}
+.transfer-results button,.keys button{min-width:0!important;max-width:100%!important}
+#multi>.card{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+}
+#multi>.card>b{white-space:nowrap!important}
+#multi>.card #counts{
+  display:flex!important;
+  flex:1 1 210px!important;
+  min-width:0!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+}
+#multi>.card #counts button{
+  flex:1 1 0!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+#resetAllCalcs{
+  flex:0 0 auto!important;
+  min-height:36px!important;
+  padding:5px 10px!important;
+  border:1px solid #dfe3e8!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#59616c!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+#resetAllCalcs:active{background:#f0f2f5!important}
+@media(max-width:420px){
+  #multi>.card{gap:6px!important;padding:10px!important}
+  #multi>.card>b{width:100%!important;font-size:12px!important}
+  #multi>.card #counts{flex-basis:0!important}
+  #resetAllCalcs{padding:5px 8px!important;font-size:11px!important}
+}
+</style>
+</head><body><main><h2>계산기2개+</h2><div class="tabs"><button class="tab on" data-p="multi">🧮 멀티</button><button class="tab" data-p="saving">💰 예·적금</button><button class="tab" data-p="fx">💱 환율</button><button class="tab" data-p="loan">🏦 대출</button><button class="tab" data-p="coffee">☕ 커피</button><button class="tab" data-p="lunar">🌙 음력</button></div>
+<section id="multi" class="pane on"><div class="card"><b>계산기 개수</b><div class="row" id="counts"><button data-n="1">1개</button><button class="on" data-n="2">2개</button><button data-n="3">3개</button><button data-n="4">4개</button></div><button type="button" id="resetAllCalcs" aria-label="모든 계산 내용 초기화">↻ 리셋</button></div><div id="grid" class="grid" style="margin-top:10px"></div></section>
 <section id="saving" class="pane"><h2>예·적금 계산</h2><p class="note">금액·금리·기간만 넣으면 만기 예상액을 계산합니다.</p><div class="card"><div class="row"><button id="dep" class="on">예금</button><button id="ins">적금</button></div><label><span id="amtLabel">예치할 금액</span><small>한 번에 맡길 원금</small><input id="sAmt" inputmode="numeric" placeholder="예: 10,000,000원"></label><div class="two"><label>연 이율 (%)<small>예: 3.5%</small><input id="sRate" inputmode="decimal" placeholder="3.5"></label><label>기간 (개월)<small>예: 12개월</small><input id="sMon" inputmode="numeric" placeholder="12"></label></div><label><input id="taxFree" type="checkbox" style="width:auto;min-height:auto"> 비과세</label><button id="sGo" class="primary">계산하기</button><div id="sOut" class="result">값을 입력하세요.</div><div id="sSend" class="send"></div><div class="note">일반과세는 이자소득세 15.4%를 단순 적용합니다.</div></div></section>
 <section id="fx" class="pane"><h2>환율 계산</h2><p class="note">자동 환율 조회 또는 직접 입력으로 계산합니다.</p><div class="card"><div class="two"><label>기준 통화<select id="from"><option>KRW</option><option>USD</option><option>JPY</option><option>EUR</option><option>CNY</option></select></label><label>변환 통화<select id="to"><option>USD</option><option>KRW</option><option>JPY</option><option>EUR</option><option>CNY</option></select></label></div><label>환전할 금액<small>바꾸려는 금액을 입력하세요</small><input id="fAmt" inputmode="decimal" placeholder="예: 100,000"></label><div id="fxStatus" class="note" style="margin:10px 0">환산하기를 누르면 최신 기준환율을 자동으로 조회합니다.</div><label id="rateLabel">적용 환율<small>자동으로 입력됩니다. 필요하면 직접 수정할 수 있습니다.</small><input id="fRate" inputmode="decimal" placeholder="자동 조회"></label><button id="fGo" class="primary">환산하기</button><div id="fOut" class="result">금액과 환율을 입력하세요.</div><div id="fSend" class="send"></div><div class="note">환산 버튼을 누르면 최신 기준환율을 자동 조회합니다. 조회 실패 시 직접 환율을 입력할 수 있습니다. 실제 환전액은 수수료에 따라 달라질 수 있습니다.</div></div></section>
 <section id="loan" class="pane"><h2>대출 계산</h2><p class="note">상환 방식에 따른 월 납입액과 총 이자를 확인합니다.</p><div class="card"><label>대출받을 금액<small>빌릴 전체 원금</small><input id="lAmt" inputmode="numeric" placeholder="예: 100,000,000원"></label><div class="two"><label>연 이율 (%)<small>예: 4.2%</small><input id="lRate" inputmode="decimal" placeholder="4.2"></label><label>대출 기간 (개월)<small>예: 360개월</small><input id="lMon" inputmode="numeric" placeholder="360"></label></div><label>상환 방식<select id="lType"><option value="equal">원리금균등</option><option value="principal">원금균등</option><option value="bullet">만기일시상환</option></select></label><button id="lGo" class="primary">계산하기</button><div id="lOut" class="result">값을 입력하세요.</div><div id="lSend" class="send"></div></div></section>
@@ -326,7 +385,19 @@ for(let i=0;i<4;i++){
 }
 const save=()=>localStorage.setItem(K,JSON.stringify(S)),F=n=>Number(n.toFixed(10)).toLocaleString('ko-KR',{maximumFractionDigits:10}),W=n=>Math.round(n).toLocaleString('ko-KR')+'원',N=id=>Number(($(id).value||'').replace(/,/g,''));let ANGLE='DEG',PENDING_ANGLE='DEG',ENG_TARGET=0;function E(x){if(!x)return null;x=x.replace(/×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**');if(!/^[0-9+\-*/.() *]+$/.test(x))return null;try{let v=Function('"use strict";return ('+x+')')();return Number.isFinite(v)?v:null}catch{return null}}
 function fact(n){if(!Number.isInteger(n)||n<0||n>170)return null;let r=1;for(let i=2;i<=n;i++)r*=i;return r}function trigIn(v){return ANGLE==='DEG'?v*Math.PI/180:v}function trigOut(v){return ANGLE==='DEG'?v*180/Math.PI:v}
-function applyEng(fn){let s=S.c[ENG_TARGET],v=E(s.e);if(v===null)v=s.v,out=null;if(fn==='PI'){s.e+=(s.e&&!/[+\-×÷(]$/.test(s.e)?'×':'')+String(Math.PI);out=E(s.e)}else if(fn==='E'){s.e+=(s.e&&!/[+\-×÷(]$/.test(s.e)?'×':'')+String(Math.E);out=E(s.e)}else if(fn==='square')out=v*v;else if(fn==='pow'){s.e=String(v)+'^';s.v=v;draw();return}else if(fn==='sqrt')out=v>=0?Math.sqrt(v):null;else if(fn==='cbrt')out=Math.cbrt(v);else if(fn==='abs')out=Math.abs(v);else if(fn==='log')out=v>0?Math.log10(v):null;else if(fn==='ln')out=v>0?Math.log(v):null;else if(fn==='log2')out=v>0?Math.log2(v):null;else if(fn==='sin')out=Math.sin(trigIn(v));else if(fn==='cos')out=Math.cos(trigIn(v));else if(fn==='tan')out=Math.tan(trigIn(v));else if(fn==='asin')out=v>=-1&&v<=1?trigOut(Math.asin(v)):null;else if(fn==='acos')out=v>=-1&&v<=1?trigOut(Math.acos(v)):null;else if(fn==='atan')out=trigOut(Math.atan(v));else if(fn==='sinh')out=Math.sinh(v);else if(fn==='cosh')out=Math.cosh(v);else if(fn==='tanh')out=Math.tanh(v);else if(fn==='recip')out=v!==0?1/v:null;else if(fn==='fact')out=fact(v);if(out===null||!Number.isFinite(out)){s.e='';s.v=0;draw();return}s.e=String(out);s.v=out;draw()}$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.pane').forEach(x=>x.classList.remove('on'));$('#'+b.dataset.p).classList.add('on')});function draw(){let g=$('#grid');g.innerHTML='';for(let i=0;i<S.n;i++){let s=S.c[i],d=document.createElement('div');d.className='calc';d.dataset.i=i;let tr='';for(let j=0;j<4;j++)if(i!==j)tr+=`<button data-from="${j}">${String.fromCharCode(65+j)} 결과</button>`;d.innerHTML=`<input class="name" value="${s.name}"><div class="screen"><div class="expr">${s.e||'계산식을 입력하세요'}</div><div class="display">${F(s.v)}</div></div><div class="send transfer-results fixed-five">${tr}<button type="button" class="engToggle">공학</button><button type="button" class="topBack" aria-label="한 글자 지우기">⌫</button></div>
+function applyEng(fn){let s=S.c[ENG_TARGET],v=E(s.e);if(v===null)v=s.v,out=null;if(fn==='PI'){s.e+=(s.e&&!/[+\-×÷(]$/.test(s.e)?'×':'')+String(Math.PI);out=E(s.e)}else if(fn==='E'){s.e+=(s.e&&!/[+\-×÷(]$/.test(s.e)?'×':'')+String(Math.E);out=E(s.e)}else if(fn==='square')out=v*v;else if(fn==='pow'){s.e=String(v)+'^';s.v=v;draw();return}else if(fn==='sqrt')out=v>=0?Math.sqrt(v):null;else if(fn==='cbrt')out=Math.cbrt(v);else if(fn==='abs')out=Math.abs(v);else if(fn==='log')out=v>0?Math.log10(v):null;else if(fn==='ln')out=v>0?Math.log(v):null;else if(fn==='log2')out=v>0?Math.log2(v):null;else if(fn==='sin')out=Math.sin(trigIn(v));else if(fn==='cos')out=Math.cos(trigIn(v));else if(fn==='tan')out=Math.tan(trigIn(v));else if(fn==='asin')out=v>=-1&&v<=1?trigOut(Math.asin(v)):null;else if(fn==='acos')out=v>=-1&&v<=1?trigOut(Math.acos(v)):null;else if(fn==='atan')out=trigOut(Math.atan(v));else if(fn==='sinh')out=Math.sinh(v);else if(fn==='cosh')out=Math.cosh(v);else if(fn==='tanh')out=Math.tanh(v);else if(fn==='recip')out=v!==0?1/v:null;else if(fn==='fact')out=fact(v);if(out===null||!Number.isFinite(out)){s.e='';s.v=0;draw();return}s.e=String(out);s.v=out;draw()}$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.pane').forEach(x=>x.classList.remove('on'));$('#'+b.dataset.p).classList.add('on')});function fitCalcText(card){
+  ['.display','.expr'].forEach(sel=>{
+    const el=card.querySelector(sel); if(!el)return;
+    let size=parseFloat(getComputedStyle(el).fontSize)|| (sel==='.display'?38:13);
+    const min=sel==='.display'?18:10;
+    el.style.setProperty('font-size',size+'px','important');
+    while(el.scrollWidth>el.clientWidth+1 && size>min){
+      size-=sel==='.display'?2:1;
+      el.style.setProperty('font-size',size+'px','important');
+    }
+    if(el.scrollWidth>el.clientWidth) el.scrollLeft=el.scrollWidth;
+  });
+}function draw(){let g=$('#grid');g.innerHTML='';for(let i=0;i<S.n;i++){let s=S.c[i],d=document.createElement('div');d.className='calc';d.dataset.i=i;let tr='';for(let j=0;j<4;j++)if(i!==j)tr+=`<button data-from="${j}">${String.fromCharCode(65+j)} 결과</button>`;d.innerHTML=`<input class="name" value="${s.name}"><div class="screen"><div class="expr">${s.e||'계산식을 입력하세요'}</div><div class="display">${F(s.v)}</div></div><div class="send transfer-results fixed-five">${tr}<button type="button" class="engToggle">공학</button><button type="button" class="topBack" aria-label="한 글자 지우기">⌫</button></div>
 
 <div class="engInline" hidden>
  <div class="engInlineTop"><b>공학용 함수</b><div class="angleChoice"><button type="button" class="angleDeg active">도(°)</button><button type="button" class="angleRad">RAD</button></div></div>
@@ -340,7 +411,7 @@ function applyEng(fn){let s=S.c[ENG_TARGET],v=E(s.e);if(v===null)v=s.v,out=null;
   <button data-fn="sinh">sinh</button><button data-fn="cosh">cosh</button><button data-fn="tanh">tanh</button>
  </div>
  <div class="engActions"><button type="button" class="engCancel">취소</button><button type="button" class="engConfirm">확인</button></div>
-</div><div class="keys">${['AC','()','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','00','.','='].map(k=>`<button data-k="${k}" class="${'+-×÷='.includes(k)?'op':''}">${k}</button>`).join('')}</div><div class="history">${s.h.slice(0,5).join('<br>')||'계산 기록 없음'}</div>`;g.appendChild(d);let ad=d.querySelector('.angleDeg'),ar=d.querySelector('.angleRad');if(ad&&ar){ad.classList.toggle('active',ANGLE==='DEG');ar.classList.toggle('active',ANGLE==='RAD')}}save()}$('#counts').onclick=e=>{let b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;$('#counts').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};$('#grid').oninput=e=>{if(e.target.classList.contains('name')){S.c[+e.target.closest('.calc').dataset.i].name=e.target.value;save()}};$('#grid').onclick=e=>{let b=e.target.closest('button'),c=b?.closest('.calc');if(!b||!c)return;let s=S.c[+c.dataset.i];if(b.dataset.from!==undefined){let v=S.c[+b.dataset.from].v;if(s.e&&!/[+\-×÷]$/.test(s.e))s.e+='+';s.e+=v;s.v=E(s.e)??v;draw();return}let k=b.dataset.k;if(k===undefined)return;if(k==='AC'){s.e='';s.v=0}else if(k==='()'){
+</div><div class="keys">${['AC','()','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','00','.','='].map(k=>`<button data-k="${k}" class="${'+-×÷='.includes(k)?'op':''}">${k}</button>`).join('')}</div><div class="history">${s.h.slice(0,5).join('<br>')||'계산 기록 없음'}</div>`;g.appendChild(d);fitCalcText(d);let ad=d.querySelector('.angleDeg'),ar=d.querySelector('.angleRad');if(ad&&ar){ad.classList.toggle('active',ANGLE==='DEG');ar.classList.toggle('active',ANGLE==='RAD')}}save()}$('#counts').onclick=e=>{let b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;$('#counts').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};$('#resetAllCalcs').onclick=()=>{if(!confirm('계산 내용을 모두 초기화할까요?'))return;for(let i=0;i<4;i++){S.c[i].e='';S.c[i].v=0;S.c[i].h=[]}save();draw()};$('#grid').oninput=e=>{if(e.target.classList.contains('name')){S.c[+e.target.closest('.calc').dataset.i].name=e.target.value;save()}};$('#grid').onclick=e=>{let b=e.target.closest('button'),c=b?.closest('.calc');if(!b||!c)return;let s=S.c[+c.dataset.i];if(b.dataset.from!==undefined){let v=S.c[+b.dataset.from].v;if(s.e&&!/[+\-×÷]$/.test(s.e))s.e+='+';s.e+=v;s.v=E(s.e)??v;draw();return}let k=b.dataset.k;if(k===undefined)return;if(k==='AC'){s.e='';s.v=0}else if(k==='()'){
 let opens=(s.e.match(/\(/g)||[]).length,closes=(s.e.match(/\)/g)||[]).length;
 let last=s.e.slice(-1);
 if(opens>closes && /[0-9)]/.test(last))s.e+=')';else s.e+='(';
